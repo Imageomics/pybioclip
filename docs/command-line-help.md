@@ -54,7 +54,9 @@ options:
 Use BioCLIP to generate embeddings for image files.
 ```
 usage: bioclip embed [-h] [--output OUTPUT] [--device DEVICE] [--model MODEL]
-                     [--pretrained PRETRAINED] image_file [image_file ...]
+                     [--pretrained PRETRAINED] [--batch-size BATCH_SIZE]
+                     [--normalize | --no-normalize]
+                     image_file [image_file ...]
 
 positional arguments:
   image_file            input image file(s)
@@ -63,13 +65,21 @@ options:
   -h, --help            show this help message and exit
   --output OUTPUT       print output to file, default: stdout
   --device DEVICE       device to use (cpu or cuda or mps), default: cpu
-  --model MODEL         model identifier (see command list-models);
-                        default: hf-hub:imageomics/bioclip-2
+  --model MODEL         model identifier (see command list-models); default:
+                        hf-hub:imageomics/bioclip-2
   --pretrained PRETRAINED
-                        pretrained model checkpoint as tag or file, depends
-                        on model; needed only if more than one is available
-                        (see command list-models)
+                        pretrained model checkpoint as tag or file, depends on
+                        model; needed only if more than one is available (see
+                        command list-models)
+  --batch-size BATCH_SIZE
+                        Number of images to process in a batch, default: 10
+  --normalize, --no-normalize
+                        L2-normalize embeddings, default: --no-normalize (raw
+                        embeddings)
 ```
+
+Normalization is opt-in; the default is raw embeddings.
+See [Normalize embeddings](command-line-tutorial.md#normalize-embeddings).
 
 ## bioclip list-models
 List available models and pretrained model checkpoints.

@@ -81,7 +81,8 @@ def predict(image_file: list[str],
         save_recorded_predictions(classifier, log)
 
 
-def embed(image_file: list[str], output: str, batch_size: int = DEFAULT_BATCH_SIZE, **kwargs):
+def embed(image_file: list[str], output: str, batch_size: int = DEFAULT_BATCH_SIZE,
+          normalize: bool = False, **kwargs):
     classifier = BaseClassifier(**kwargs)
     images_dict = {}
     data = {
@@ -94,7 +95,7 @@ def embed(image_file: list[str], output: str, batch_size: int = DEFAULT_BATCH_SI
         for i in range(0, len(image_file), batch_size):
             batch_paths = image_file[i:i + batch_size]
             batch_images = [classifier.ensure_rgb_image(path) for path in batch_paths]
-            batch_features = classifier.create_image_features(batch_images, normalize=False)
+            batch_features = classifier.create_image_features(batch_images, normalize=normalize)
 
             for j, image_path in enumerate(batch_paths):
                 images_dict[image_path] = batch_features[j].tolist()
@@ -120,6 +121,7 @@ def run(args):
         embed(args.image_file,
               args.output,
               batch_size=args.batch_size,
+              normalize=args.normalize,
               device=args.device,
               model_str=args.model,
               pretrained_str=args.pretrained)
