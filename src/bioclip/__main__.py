@@ -57,6 +57,8 @@ def create_parser():
     embed_parser.add_argument('--model', **model_arg)
     embed_parser.add_argument('--pretrained', **pretrained_arg)
     embed_parser.add_argument('--batch-size', **batch_size_arg)
+    embed_parser.add_argument('--normalize', action=argparse.BooleanOptionalAction, default=False,
+                              help='L2-normalize embeddings, default: --no-normalize (raw embeddings)')
 
     # List command
     list_parser = subparsers.add_parser('list-models',

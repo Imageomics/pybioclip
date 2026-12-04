@@ -223,9 +223,9 @@ class TestParser(unittest.TestCase):
     def test_embed_with_batch_size(self, mock_parse_args, mock_embed):
         mock_parse_args.return_value = argparse.Namespace(command='embed', image_file=['image.jpg', 'image2.png'],
                                                           output='stdout', device='cpu', model=None, pretrained=None,
-                                                          batch_size=5)
+                                                          batch_size=5, normalize=False)
         main()
-        mock_embed.assert_called_with(['image.jpg', 'image2.png'], 'stdout', batch_size=5, device='cpu',
+        mock_embed.assert_called_with(['image.jpg', 'image2.png'], 'stdout', batch_size=5, normalize=False, device='cpu',
                                       model_str=None, pretrained_str=None)
 
     @patch('bioclip.commands.embed')
@@ -233,9 +233,9 @@ class TestParser(unittest.TestCase):
     def test_embed_default_batch_size(self, mock_parse_args, mock_embed):
         mock_parse_args.return_value = argparse.Namespace(command='embed', image_file=['image.jpg'],
                                                           output='data.json', device='cuda', model=None, pretrained=None,
-                                                          batch_size=10)
+                                                          batch_size=10, normalize=False)
         main()
-        mock_embed.assert_called_with(['image.jpg'], 'data.json', batch_size=10, device='cuda',
+        mock_embed.assert_called_with(['image.jpg'], 'data.json', batch_size=10, normalize=False, device='cuda',
                                       model_str=None, pretrained_str=None)
 
     @patch('bioclip.commands.BaseClassifier')

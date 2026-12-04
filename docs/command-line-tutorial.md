@@ -250,6 +250,25 @@ Output:
     The [bioclip embed documentation](command-line-help.md/#bioclip-embed) describes all arguments supported by `bioclip embed` command.
 
 
+### Normalize embeddings
+
+The `embed` command returns raw embeddings by default. To apply L2 normalization:
+
+```console
+bioclip embed --normalize --output normalized.json Ursus-arctos.jpeg
+```
+
+Use `--no-normalize` to explicitly request the current default:
+
+```console
+bioclip embed --no-normalize --output raw.json Ursus-arctos.jpeg
+```
+
+Normalization uses the same feature method as the Python API. Zero vectors remain
+zero. The JSON structure is unchanged; only the embedding values differ when
+`--normalize` is selected. No additional warning is emitted when neither flag is
+provided.
+
 ## View command line help
 ```console
 bioclip -h
